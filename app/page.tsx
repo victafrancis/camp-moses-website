@@ -144,24 +144,27 @@ export default function HomePage() {
 
           {/* Vision */}
           <div className="max-w-4xl mx-auto mb-20">
-            <div className="text-center mb-16">
+            <div className="text-center mb-8 md:mb-16">
               <h2 className="text-4xl md:text-5xl font-bold mb-6 camp-text-green font-serif">{content.vision.title}</h2>
               <p className="text-lg text-muted-foreground leading-relaxed">{content.vision.statement}</p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-20">
+            {/* Phones: compact rows (icon beside the text). md and up: the three centred columns. */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-8 md:mb-20">
               {content.vision.promises.map((promise, index) => {
                 const IconComponent = visionIcons[index]
                 return (
-                  <Card key={index} className="border-camp-green-old bg-camp-beige hover:shadow-lg transition-shadow">
-                    <CardContent className="p-8 text-center">
-                      <div className="flex justify-center mb-4">
-                        <div className="w-16 h-16 rounded-full bg-accent flex items-center justify-center">
-                          <IconComponent className="w-8 h-8 text-white" />
+                  <Card key={index} className="py-0 md:py-6 border-camp-green-old bg-camp-beige hover:shadow-lg transition-shadow">
+                    <CardContent className="p-5 md:p-8 flex items-start gap-4 text-left md:block md:text-center">
+                      <div className="flex shrink-0 justify-center md:mb-4">
+                        <div className="w-12 h-12 md:w-16 md:h-16 rounded-full bg-accent flex items-center justify-center">
+                          <IconComponent className="w-6 h-6 md:w-8 md:h-8 text-white" />
                         </div>
                       </div>
-                      <h3 className="text-2xl font-bold mb-4 camp-text-green font-serif">{promise.title}</h3>
-                      <p className="text-muted-foreground leading-relaxed">{promise.description}</p>
+                      <div>
+                        <h3 className="text-xl md:text-2xl font-bold mb-1 md:mb-4 camp-text-green font-serif">{promise.title}</h3>
+                        <p className="text-muted-foreground leading-relaxed">{promise.description}</p>
+                      </div>
                     </CardContent>
                   </Card>
                 )
