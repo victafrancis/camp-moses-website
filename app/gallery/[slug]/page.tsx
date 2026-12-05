@@ -101,7 +101,7 @@ export default async function GalleryPage({ params }: GalleryPageProps) {
 
         {/* Back to Timeline */}
         <div className="max-w-2xl mx-auto text-center">
-          <Button asChild size="lg" className="bg-accent hover:bg-accent/90 text-white">
+          <Button asChild size="lg" className="h-14 px-8 rounded-full text-lg font-semibold bg-camp-orange hover:bg-camp-orange-hover text-camp-ink">
             <Link href="/#timeline">View Timeline</Link>
           </Button>
         </div>

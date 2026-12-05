@@ -20,22 +20,22 @@ export function Timeline() {
   const { title, description, events } = getTimelineContent()
 
   return (
-    <section id="timeline" className="py-20 bg-white">
+    <section id="timeline" className="py-16 md:py-24 bg-white scroll-mt-20">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold mb-4 camp-text-green font-serif">{title}</h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">{description}</p>
+        <div className="max-w-4xl mx-auto mb-12 md:mb-16">
+          <h2 className="text-3xl md:text-5xl font-bold mb-4 text-camp-green font-serif leading-tight">{title}</h2>
+          <p className="text-lg md:text-xl text-muted-foreground leading-relaxed">{description}</p>
         </div>
 
         <div className="max-w-4xl mx-auto">
           {events.map((event, index) => (
             <article key={index} className="relative pl-8 pb-12 border-l-2 camp-border-brown last:pb-0">
               {/* Timeline dot */}
-              <div className="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-camp-green-old border-4 border-white" />
+              <div className="absolute left-[-11px] top-1 w-5 h-5 rounded-full bg-camp-orange border-4 border-white" />
 
-              <time className="text-[#8B6F47] font-bold text-xl mb-2 block">{event.year}</time>
-              <h3 className="text-2xl font-bold mb-3 camp-text-green font-serif">{event.title}</h3>
-              <p className="text-muted-foreground mb-4 leading-relaxed">{event.description}</p>
+              <time className="text-camp-green font-bold text-xl mb-1 block">{event.year}</time>
+              <h3 className="text-2xl md:text-3xl font-bold mb-3 text-camp-ink font-serif">{event.title}</h3>
+              <p className="text-lg text-muted-foreground mb-5 leading-relaxed">{event.description}</p>
 
               {event.gallerySlug ? (
                 <>
@@ -53,10 +53,10 @@ export function Timeline() {
                       </div>
                     </Link>
                   )}
-                  <Button asChild className="bg-accent hover:bg-accent/90 text-white">
+                  <Button asChild className="h-12 px-6 rounded-full text-base font-semibold bg-camp-green hover:bg-camp-forest text-white">
                     <Link href={`/gallery/${event.gallerySlug}`}>
                       <ImageIcon className="mr-2 h-4 w-4" />
-                      View Gallery
+                      See photos
                     </Link>
                   </Button>
                 </>
