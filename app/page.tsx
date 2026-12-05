@@ -283,7 +283,7 @@ export default function HomePage() {
                 </div>
                 <h3 className="text-2xl font-bold mb-3 camp-text-green font-serif">Phone</h3>
                 <a
-                  href={`tel:+63${contact.phone.replace(/-/g, "")}`}
+                  href={`tel:+63${contact.phone.replace(/-/g, "").replace(/^0/, "")}`}
                   className="text-lg text-muted-foreground hover:text-accent transition-colors font-medium"
                 >
                   {contact.phone}

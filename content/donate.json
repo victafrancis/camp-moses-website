@@ -41,7 +41,7 @@
         "details": {
           "buttonText": "Donate via Canada Helps",
           "buttonUrl": "https://www.canadahelps.org/en/charities/gateway-international-fellowship-of-toronto/",
-          "note": "Camp Moses is powered by GIFT Canada."
+          "note": "Camp Moses is a project of GIFT Canada (Gateway International Fellowship of Toronto)."
         }
       },
       {
@@ -52,7 +52,7 @@
         "details": {
           "recipient": "Gateway International Fellowship of Toronto",
           "email": "gifttoronto.org@gmail.com",
-          "important": "Please include the following in the Message/Memo field so we can issue your tax receipt: Full Name, Email Address, and Home Address. We kindly ask for this information to send your tax-deductible receipt."
+          "important": "Please include the following in the Message/Memo field so we can issue your tax receipt: Full Name, Email Address, and Home Address. We kindly ask for this information to send your official tax receipt."
         }
       },
       {
@@ -71,7 +71,7 @@
   },
   "taxInfo": {
     "title": "Tax Receipt Information",
-    "description": "All donations to Gateway International Fellowship of Toronto (GIFT) are tax-deductible. Tax receipts will be issued for your records."
+    "description": "Camp Moses is a project of GIFT Canada (Gateway International Fellowship of Toronto), a registered Canadian charity, no. 867022022 RR 0001. Every donation receives an official tax receipt. Give by December 31 to receive a receipt for this tax year."
   },
   "thankYou": {
     "title": "Thank You",
