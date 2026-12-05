@@ -42,7 +42,7 @@ export function Timeline() {
                   {event.thumbnailImage && (
                     <Link href={`/gallery/${event.gallerySlug}`} className="block mb-4 overflow-hidden rounded-lg">
                       <div className="relative h-48 md:h-64 w-full max-w-md group cursor-pointer">
-                        Image thumbnail that links to gallery
+                        {/* Image thumbnail that links to gallery */}
                         <Image
                           src={event.thumbnailImage || "/placeholder.svg"}
                           alt={event.title}
@@ -62,6 +62,15 @@ export function Timeline() {
                 </>
               ) : event.videoId ? (
                 <VideoEmbed videoId={event.videoId} title={event.title} className="max-w-2xl" />
+              ) : event.thumbnailImage ? (
+                // Whole photo at its own shape, so nothing (like a face) gets cropped off
+                <Image
+                  src={event.thumbnailImage}
+                  alt={event.title}
+                  width={640}
+                  height={491}
+                  className="w-full h-auto max-w-md rounded-lg"
+                />
               ) : null}
             </article>
           ))}

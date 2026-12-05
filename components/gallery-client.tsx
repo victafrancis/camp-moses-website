@@ -59,10 +59,11 @@ export function GalleryClient({ media }: GalleryClientProps) {
 
   return (
     <>
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+      {/* Wrapping rows, centred, so a short last row (or a gallery of 3) sits in the middle */}
+      <div className="flex flex-wrap justify-center gap-4">
         {media && media.length > 0 ? (
           media.map((item, index) => (
-            <div key={index} className="w-full">
+            <div key={index} className="w-[calc(50%-0.5rem)] md:w-[calc(33.333%-0.667rem)] lg:w-[calc(25%-0.75rem)]">
               {item.type === "image" ? (
                 <button
                   onClick={() => openLightbox(index)}

@@ -13,9 +13,10 @@ export function BoardSection() {
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">{description}</p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+        {/* Wrapping rows, centred, so a last row of two sits in the middle */}
+        <div className="flex flex-wrap justify-center gap-6 max-w-6xl mx-auto">
           {members.map((member, index) => (
-            <Card key={index} className="border-[#8B6F47] hover:shadow-lg transition-shadow">
+            <Card key={index} className="w-full md:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] border-[#8B6F47] hover:shadow-lg transition-shadow">
               <CardContent className="flex flex-col items-center text-center pt-6">
                 <Avatar className="w-24 h-24 mb-4">
                   <AvatarImage src={member.image || "/placeholder.svg"} alt={member.name} />
