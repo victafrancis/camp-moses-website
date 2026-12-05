@@ -63,9 +63,14 @@ export function Timeline() {
               ) : event.videoId ? (
                 <VideoEmbed videoId={event.videoId} title={event.title} className="max-w-2xl" />
               ) : event.thumbnailImage ? (
-                <div className="relative h-48 md:h-64 w-full max-w-md overflow-hidden rounded-lg">
-                  <Image src={event.thumbnailImage} alt={event.title} fill className="object-cover" />
-                </div>
+                // Whole photo at its own shape, so nothing (like a face) gets cropped off
+                <Image
+                  src={event.thumbnailImage}
+                  alt={event.title}
+                  width={640}
+                  height={491}
+                  className="w-full h-auto max-w-md rounded-lg"
+                />
               ) : null}
             </article>
           ))}
