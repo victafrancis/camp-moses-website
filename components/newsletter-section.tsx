@@ -44,7 +44,7 @@ export function NewsletterSection() {
   }
 
   return (
-    <section className="py-20 bg-white">
+    <section className="pt-6 pb-16 md:py-20 bg-white">
       <div className="container mx-auto px-4">
         <div className="max-w-2xl mx-auto text-center">
           <Mail className="w-12 h-12 mx-auto mb-6 text-primary" />
@@ -61,11 +61,11 @@ export function NewsletterSection() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
-              className="flex-1"
+              className="h-10 sm:flex-1"
             />
             <Button
               type="submit"
-              className="bg-accent hover:bg-accent/90 text-white whitespace-nowrap"
+              className="h-10 bg-accent hover:bg-accent/90 text-white whitespace-nowrap"
               disabled={isSubmitting}
             >
               {isSubmitting ? "Subscribing..." : "Get Camp Updates"}
