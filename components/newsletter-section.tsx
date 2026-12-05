@@ -44,28 +44,28 @@ export function NewsletterSection() {
   }
 
   return (
-    <section className="pt-6 pb-16 md:py-20 bg-white">
+    <section id="updates" className="py-16 md:py-24 bg-camp-cream scroll-mt-20">
       <div className="container mx-auto px-4">
         <div className="max-w-2xl mx-auto text-center">
-          <Mail className="w-12 h-12 mx-auto mb-6 text-primary" />
-          <h2 className="text-3xl md:text-4xl font-bold mb-4 camp-text-green font-serif">Be Part of the Story</h2>
+          <Mail className="w-12 h-12 mx-auto mb-6 text-camp-green" aria-hidden />
+          <h2 className="text-3xl md:text-5xl font-bold mb-4 text-camp-green font-serif">Be part of the story</h2>
           <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
-            Camp Moses exists to create life-changing moments for youth and families. Subscribe to receive updates,
-            upcoming events, and ways you can help make an impact.
+            Get short updates from Camp Moses a few times a year: news, photos, prayer requests and ways to help.
           </p>
 
-          <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+          <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 max-w-xl mx-auto">
             <Input
               type="email"
-              placeholder="Enter your email"
+              placeholder="Your email address"
+              aria-label="Your email address"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
-              className="h-10 sm:flex-1"
+              className="h-14 text-lg md:text-lg bg-white px-4 sm:flex-1"
             />
             <Button
               type="submit"
-              className="h-10 bg-accent hover:bg-accent/90 text-white whitespace-nowrap"
+              className="h-14 px-8 rounded-full bg-camp-orange hover:bg-camp-orange-hover text-camp-ink text-lg font-semibold whitespace-nowrap"
               disabled={isSubmitting}
             >
               {isSubmitting ? "Subscribing..." : "Get Camp Updates"}
@@ -78,12 +78,12 @@ export function NewsletterSection() {
             </p>
           ) : null}
           {errorMessage ? (
-            <p className="text-sm text-destructive mt-4 border border-destructive/30 bg-destructive/10 px-3 py-2 rounded-md">
+            <p className="text-base text-destructive mt-4 border border-destructive/30 bg-destructive/10 px-3 py-2 rounded-md">
               {errorMessage}
             </p>
           ) : null}
 
-          <p className="text-xs text-muted-foreground mt-4">We respect your privacy. Unsubscribe at any time.</p>
+          <p className="text-base text-muted-foreground mt-4">We respect your privacy. Unsubscribe at any time.</p>
         </div>
       </div>
     </section>
