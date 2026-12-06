@@ -1,343 +1,355 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import Image from "next/image"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent } from "@/components/ui/card"
 import { VideoEmbed } from "@/components/video-embed"
 import { Timeline } from "@/components/timeline"
 import { BoardSection } from "@/components/board-section"
 import { NewsletterSection } from "@/components/newsletter-section"
 import { KuboGallery } from "@/components/kubo-gallery"
-import { ArrowRight, Heart, Users, TreePine, HandHeart, Sprout, Map, Users2 } from "lucide-react"
+import {
+  ArrowRight,
+  Heart,
+  Users,
+  TreePine,
+  HandHeart,
+  Sprout,
+  Map,
+  Users2,
+  ShieldCheck,
+  Receipt,
+  Hammer,
+  MapPin,
+  Phone,
+  Mail,
+  Facebook,
+  HandCoins,
+  BookOpen,
+  Home as HomeIcon,
+} from "lucide-react"
 import { getHomeContent, getContactContent } from "@/lib/content"
 
 export const metadata: Metadata = {
-  title: "Camp Moses - Christian Retreat Center in Tapaz, Capiz",
-  description: "Experience life-changing Christian retreats at Camp Moses in Tapaz, Capiz, Philippines. Family camps, youth programs, and spiritual renewal in nature with God.",
-  keywords: ["Christian retreat center", "family camp Philippines", "youth ministry Tapaz", "spiritual retreat Capiz", "Camp Moses", "Christian camp Philippines"],
+  title: "Camp Moses - Christian Family Camp and Retreat Centre in Tapaz, Capiz",
+  description:
+    "Camp Moses is a family camp and retreat centre in Tapaz, Capiz, Philippines, built since 2018 by local workers and friends of GIFT Canada, a registered Canadian charity.",
+  keywords: ["Christian retreat center", "family camp Philippines", "youth ministry Tapaz", "spiritual retreat Capiz", "Camp Moses", "GIFT Canada"],
   openGraph: {
     title: "Camp Moses - Discover Nature, Rediscover Your Soul",
-    description: "A sanctuary Christian retreat center in Tapaz, Capiz. Experience life-changing retreats, youth camps, and connect with God in nature.",
+    description: "A family camp and retreat centre in Tapaz, Capiz, and a project of GIFT Canada.",
     type: "website",
     siteName: "Camp Moses",
     locale: "en_PH",
-    images: [
-      {
-        url: "/og-social-card.png",
-        width: 1200,
-        height: 630,
-        alt: "Camp Moses - Discover Nature, Rediscover Your Soul",
-      },
-    ],
+    images: [{ url: "/og-social-card.png", width: 1200, height: 630, alt: "Camp Moses - Discover Nature, Rediscover Your Soul" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Camp Moses - Discover Nature, Rediscover Your Soul",
-    description: "A sanctuary Christian retreat center in Tapaz, Capiz",
+    description: "A family camp and retreat centre in Tapaz, Capiz",
     images: ["/og-social-card.png"],
   },
+}
+
+// Shared button styles: big, high-contrast targets that are easy to read and tap
+const btnPrimary =
+  "inline-flex items-center justify-center gap-2 min-h-14 px-8 rounded-full bg-camp-orange text-camp-ink text-lg font-semibold shadow-sm hover:bg-camp-orange-hover transition-colors"
+const btnLight =
+  "inline-flex items-center justify-center gap-2 min-h-14 px-8 rounded-full bg-white text-camp-ink text-lg font-semibold hover:bg-camp-cream transition-colors"
+const btnGreen =
+  "inline-flex items-center justify-center gap-2 min-h-12 px-6 rounded-full bg-camp-green text-white text-base md:text-lg font-semibold hover:bg-camp-forest transition-colors"
+
+function SectionHeading({ title, intro, light = false }: { title: string; intro?: string; light?: boolean }) {
+  return (
+    <div className="max-w-3xl mb-10 md:mb-14">
+      <h2 className={`text-3xl md:text-5xl font-bold font-serif leading-tight ${light ? "text-white" : "text-camp-green"}`}>{title}</h2>
+      {intro && <p className={`mt-4 text-lg md:text-xl leading-relaxed ${light ? "text-white/90" : "text-muted-foreground"}`}>{intro}</p>}
+    </div>
+  )
 }
 
 export default function HomePage() {
   const content = getHomeContent()
   const contact = getContactContent()
-
   const visionIcons = [Users, TreePine, HandHeart]
-
-  const impactIcons: { [key: string]: any } = {
-    Sprout: Sprout,
-    Map: Map,
-    Users2: Users2,
-  }
+  const impactIcons: { [key: string]: any } = { Sprout, Map, Users2 }
+  const trustIcons = [ShieldCheck, Receipt, Hammer]
+  const helpIcons = [HandCoins, BookOpen, HomeIcon]
+  const telHref = `tel:+63${contact.phone.replace(/-/g, "").replace(/^0/, "")}`
 
   return (
     <main>
-      {/* Hero Section */}
-      <section className="relative h-[90vh] flex items-end justify-center text-white">
-        <div className="absolute inset-0 z-0">
-          <Image
-            src={content.hero.backgroundImage || "/placeholder.svg"}
-            alt="Camp Moses landscape"
-            fill
-            className="object-cover brightness-75"
-            priority
-          />
-        </div>
-
-        <div className="relative z-10 text-center px-4 max-w-4xl mx-auto pb-20">
-          <h1 className="text-5xl md:text-7xl font-bold mb-6 text-balance font-serif">{content.hero.title}</h1>
-          <p className="text-xl md:text-2xl mb-8 text-white/95">{content.hero.subtitle}</p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button asChild size="lg" className="bg-accent hover:bg-accent/90 text-white text-lg px-8">
-              <Link href={content.hero.ctaButtons[0].href}>
-                {content.hero.ctaButtons[0].text} <Heart className="ml-2 h-5 w-5" />
+      {/* Hero: a real photo of the camp, words on a dark fade so they stay readable */}
+      <section className="relative min-h-[80vh] md:min-h-[88vh] flex items-end text-white">
+        <Image
+          src={content.hero.backgroundImage}
+          alt="The bamboo bridge and gazebo over the pond at Camp Moses, with a kubo behind"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/10" />
+        <div className="relative container mx-auto px-4 pb-14 md:pb-24">
+          <div className="max-w-3xl">
+            <h1 className="text-4xl md:text-7xl font-bold font-serif leading-tight text-balance">{content.hero.title}</h1>
+            <p className="mt-5 text-lg md:text-2xl leading-relaxed text-white/95">{content.hero.subtitle}</p>
+            <div className="mt-8 flex flex-col sm:flex-row gap-4">
+              <Link href={content.hero.ctaButtons[0].href} className={btnPrimary}>
+                {content.hero.ctaButtons[0].text} <Heart className="h-5 w-5" aria-hidden />
               </Link>
-            </Button>
-            <Button
-              asChild
-              size="lg"
-              variant="outline"
-              className="bg-white/10 hover:bg-white/20 text-white border-white text-lg px-8"
-            >
-              <Link href={content.hero.ctaButtons[1].href}>
-                {content.hero.ctaButtons[1].text} <ArrowRight className="ml-2 h-5 w-5" />
+              <Link href={content.hero.ctaButtons[1].href} className={btnLight}>
+                {content.hero.ctaButtons[1].text} <ArrowRight className="h-5 w-5" aria-hidden />
               </Link>
-            </Button>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Welcome to Camp Moses Section */}
-      <section id="about" className="py-20 camp-bg-beige">
-        <div className="container mx-auto px-4">
-          {/* Logo Placeholder */}
-          <div className="flex justify-center mb-16">
-            <div className="rounded-full flex items-center justify-center">
-              <Image
-                src={content.mission.logoImage || "/placeholder.svg"}
-                alt="Camp Moses Logo"
-                width={400}
-                height={400}
-                className="rounded-full"
-              />
-            </div>
-          </div>
-
-          {/* Welcome Title and Description */}
-          <div className="max-w-4xl mx-auto text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-6 camp-text-green font-serif">{content.mission.title}</h2>
-            <p className="text-lg text-muted-foreground leading-relaxed mb-8">{content.mission.description}</p>
-          </div>
-
-          {/* Scripture and Mission Video - Two Column Layout */}
-          <div className="max-w-5xl mx-auto">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
-              {/* Scripture Quote */}
-              <div className="p-8 bg-white rounded-lg shadow-md camp-border-brown border-l-4">
-                <blockquote className="text-xl md:text-2xl font-serif italic camp-text-green mb-4 text-pretty">
-                  "{content.mission.scripture.text}"
-                </blockquote>
-                <cite className="text-[#8B6F47] font-semibold">— {content.mission.scripture.reference}</cite>
+      {/* Why you can trust us */}
+      <section aria-label="About GIFT Canada" className="bg-camp-forest text-white">
+        <div className="container mx-auto px-4 py-8 md:py-10 grid gap-6 md:grid-cols-3">
+          {content.trust.map((item, i) => {
+            const Icon = trustIcons[i]
+            return (
+              <div key={item.title} className="flex gap-4 items-start">
+                <Icon className="h-8 w-8 shrink-0 text-camp-orange" aria-hidden />
+                <div>
+                  <p className="text-lg font-semibold">{item.title}</p>
+                  <p className="text-base text-white/85 leading-relaxed">{item.text}</p>
+                </div>
               </div>
+            )
+          })}
+        </div>
+      </section>
 
-              {/* Mission Video */}
-              <div>
-                <VideoEmbed videoId={content.mission.missionVideo} title="Our Mission at Camp Moses" autoplay={true} />
+      {/* Our story */}
+      <section id="story" className="py-16 md:py-24 bg-camp-cream scroll-mt-20">
+        <div className="container mx-auto px-4">
+          <div className="flex flex-col md:flex-row md:items-center gap-8 mb-12 md:mb-16">
+            <div className="flex-1">
+              <h2 className="text-3xl md:text-5xl font-bold font-serif text-camp-green leading-tight">{content.story.title}</h2>
+              <p className="mt-4 text-lg md:text-xl leading-relaxed text-muted-foreground max-w-2xl">{content.story.intro}</p>
+            </div>
+            <Image
+              src={content.mission.logoImage}
+              alt="Camp Moses logo"
+              width={260}
+              height={200}
+              className="w-44 md:w-64 h-auto mx-auto md:mx-0"
+            />
+          </div>
+
+          <div className="space-y-14 md:space-y-20">
+            {content.story.steps.map((step, i) => (
+              <div key={step.title} className="grid md:grid-cols-2 gap-6 md:gap-12 items-center">
+                <div className={`relative aspect-[16/10] rounded-2xl overflow-hidden shadow-md ${i % 2 ? "md:order-2" : ""}`}>
+                  <Image src={step.image} alt={step.alt} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
+                </div>
+                <div>
+                  <p className="text-xl font-bold text-camp-green">{step.year}</p>
+                  <h3 className="mt-1 text-2xl md:text-4xl font-bold font-serif text-camp-ink">{step.title}</h3>
+                  <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{step.text}</p>
+                </div>
               </div>
-            </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Mission Section */}
-      <section id="mission" className="py-20 bg-white">
+      {/* What your gift supports */}
+      <section id="projects" className="py-16 md:py-24 bg-white scroll-mt-20">
         <div className="container mx-auto px-4">
-          {/* Mission Statement */}
-          <div className="max-w-4xl mx-auto mb-20">
-            <h2 className="text-4xl md:text-5xl font-bold mb-6 text-center camp-text-green font-serif">
-              {content.mission.missionTitle}
-            </h2>
-            <p className="text-lg text-muted-foreground leading-relaxed text-center">
-              {content.mission.missionStatement}
-            </p>
+          <SectionHeading title={content.projects.title} intro={content.projects.intro} />
+          <div className="grid sm:grid-cols-2 gap-6 md:gap-8">
+            {content.projects.items.map((item) => (
+              <article key={item.title} className="rounded-2xl overflow-hidden border border-[#e4dccb] bg-white shadow-sm flex flex-col">
+                <div className="relative aspect-[16/10] bg-camp-cream">
+                  <Image src={item.image} alt={item.alt} fill sizes="(max-width: 640px) 100vw, 50vw" className="object-cover" />
+                </div>
+                <div className="p-6 md:p-8">
+                  <h3 className="text-2xl font-bold font-serif text-camp-ink">{item.title}</h3>
+                  <p className="mt-3 text-lg leading-relaxed text-muted-foreground">{item.text}</p>
+                </div>
+              </article>
+            ))}
           </div>
-
-          {/* Vision */}
-          <div className="max-w-4xl mx-auto mb-20">
-            <div className="text-center mb-8 md:mb-16">
-              <h2 className="text-4xl md:text-5xl font-bold mb-6 camp-text-green font-serif">{content.vision.title}</h2>
-              <p className="text-lg text-muted-foreground leading-relaxed">{content.vision.statement}</p>
-            </div>
-
-            {/* Phones: compact rows (icon beside the text). md and up: the three centred columns. */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-8 md:mb-20">
-              {content.vision.promises.map((promise, index) => {
-                const IconComponent = visionIcons[index]
-                return (
-                  <Card key={index} className="py-0 md:py-6 border-camp-green-old bg-camp-beige hover:shadow-lg transition-shadow">
-                    <CardContent className="p-5 md:p-8 flex items-start gap-4 text-left md:block md:text-center">
-                      <div className="flex shrink-0 justify-center md:mb-4">
-                        <div className="w-12 h-12 md:w-16 md:h-16 rounded-full bg-accent flex items-center justify-center">
-                          <IconComponent className="w-6 h-6 md:w-8 md:h-8 text-white" />
-                        </div>
-                      </div>
-                      <div>
-                        <h3 className="text-xl md:text-2xl font-bold mb-1 md:mb-4 camp-text-green font-serif">{promise.title}</h3>
-                        <p className="text-muted-foreground leading-relaxed">{promise.description}</p>
-                      </div>
-                    </CardContent>
-                  </Card>
-                )
-              })}
-            </div>
-          </div>
-
-          {/* The Beginning Video */}
-          <div className="max-w-3xl mx-auto">
-            <h3 className="text-3xl md:text-4xl font-bold mb-8 text-center camp-text-green font-serif">
-              The Beginning
-            </h3>
-            <VideoEmbed videoId={content.mission.theBeginningVideo} title="The Beginning" />
+          <div className="mt-10 flex justify-center">
+            <Link href="/donate" className={btnPrimary}>
+              Support these projects <Heart className="h-5 w-5" aria-hidden />
+            </Link>
           </div>
         </div>
       </section>
 
-      <section id="impact" className="py-20 camp-bg-beige">
+      {/* Numbers */}
+      <section id="impact" className="py-14 md:py-20 bg-camp-cream scroll-mt-20">
         <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto text-center mb-10 md:mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-6 camp-text-green font-serif">{content.impact.title}</h2>
-            <p className="text-lg text-muted-foreground">{content.impact.description}</p>
-          </div>
-
-          {/* Impact Stats Grid: three across on phones too (smaller), so it doesn't fill a whole screen */}
-          <div className="max-w-5xl mx-auto">
-            <div className="grid grid-cols-3 gap-3 md:gap-8">
-              {content.impact.stats.map((stat, index) => {
-                const IconComponent = impactIcons[stat.icon]
-                return (
-                  <div key={index} className="flex flex-col items-center text-center">
-                    {/* Icon */}
-                    <div className="mb-3 md:mb-6 p-3 md:p-4 rounded-full bg-accent">
-                      <IconComponent className="w-7 h-7 md:w-12 md:h-12 text-white" />
-                    </div>
-                    {/* Stat Number */}
-                    <div className="text-3xl md:text-6xl font-bold text-accent mb-1 md:mb-3 font-serif">{stat.number}</div>
-                    {/* Stat Text */}
-                    <p className="text-sm leading-snug md:text-lg font-medium camp-text-green">{stat.text}</p>
-                  </div>
-                )
-              })}
-            </div>
+          <h2 className="text-center text-3xl md:text-4xl font-bold font-serif text-camp-green">{content.impact.title}</h2>
+          <p className="text-center mt-3 text-lg text-muted-foreground">{content.impact.description}</p>
+          <div className="mt-10 grid grid-cols-3 gap-3 md:gap-8 max-w-5xl mx-auto">
+            {content.impact.stats.map((stat) => {
+              const Icon = impactIcons[stat.icon]
+              return (
+                <div key={stat.text} className="flex flex-col items-center text-center">
+                  <Icon className="h-8 w-8 md:h-10 md:w-10 text-camp-green" aria-hidden />
+                  <div className="mt-2 text-3xl md:text-6xl font-bold font-serif text-camp-green">{stat.number}</div>
+                  <p className="mt-1 text-sm md:text-lg font-medium text-camp-ink leading-snug">{stat.text}</p>
+                </div>
+              )
+            })}
           </div>
         </div>
       </section>
 
-      {/* Timeline Section */}
-      <Timeline />
-
-      {/* Donation Teaser */}
-      <section className="py-20 camp-bg-green text-white">
-        <div className="container mx-auto px-4 text-center">
-          <div className="max-w-3xl mx-auto">
-            <h2 className="text-4xl md:text-5xl font-bold mb-6 font-serif">{content.donationTeaser.title}</h2>
-            <p className="text-xl mb-8 text-white/95 leading-relaxed text-pretty">
-              {content.donationTeaser.description}
-            </p>
-            <Button asChild size="lg" className="bg-accent hover:bg-accent/90 text-white text-lg px-8">
-              <Link href="/donate">
-                {content.donationTeaser.ctaText} <Heart className="ml-2 h-5 w-5" />
-              </Link>
-            </Button>
+      {/* Photos */}
+      <section id="life" className="py-16 md:py-24 bg-white scroll-mt-20">
+        <div className="container mx-auto px-4">
+          <SectionHeading title={content.life.title} intro={content.life.intro} />
+          <div className="grid grid-cols-2 md:grid-cols-4 auto-rows-[9rem] md:auto-rows-[13rem] gap-3 md:gap-4">
+            {content.life.photos.map((p, i) => (
+              <div
+                key={p.src}
+                className={`relative rounded-xl overflow-hidden bg-camp-cream ${i === 0 ? "col-span-2 row-span-2" : ""} ${i === 5 ? "md:col-span-2" : ""}`}
+              >
+                <Image src={p.src} alt={p.alt} fill sizes="(max-width: 768px) 50vw, 25vw" className="object-cover" />
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Featured Kubos */}
+      {/* Ways to help */}
+      <section id="help" className="py-16 md:py-24 bg-camp-forest text-white scroll-mt-20">
+        <div className="container mx-auto px-4">
+          <SectionHeading title={content.help.title} light />
+          <div className="grid md:grid-cols-3 gap-6">
+            {content.help.items.map((item, i) => {
+              const Icon = helpIcons[i]
+              return (
+                <div key={item.title} className="rounded-2xl bg-white text-camp-ink p-7 md:p-8 flex flex-col">
+                  <Icon className="h-10 w-10 text-camp-green" aria-hidden />
+                  <h3 className="mt-4 text-2xl font-bold font-serif">{item.title}</h3>
+                  <p className="mt-3 text-lg leading-relaxed text-muted-foreground flex-1">{item.text}</p>
+                  <Link href={item.href} className={`${i === 0 ? btnPrimary : btnGreen} mt-6 self-start`}>
+                    {item.cta} <ArrowRight className="h-5 w-5" aria-hidden />
+                  </Link>
+                </div>
+              )
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Kubos */}
       <KuboGallery />
 
-      {/* Board of Directors */}
-      <BoardSection />
-
-      {/* Contact Section */}
-      <section id="contact" className="py-14 md:py-20 bg-white">
+      {/* Beliefs and videos */}
+      <section id="mission" className="py-16 md:py-24 bg-camp-cream scroll-mt-20">
         <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto text-center mb-10 md:mb-20">
-            <h2 className="text-5xl md:text-6xl font-bold mb-6 camp-text-green font-serif">
-              {content.contactSection.title}
-            </h2>
-            <p className="text-xl text-muted-foreground leading-relaxed">{content.contactSection.description}</p>
-          </div>
-
-          <div className="max-w-6xl mx-auto">
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-8 md:gap-8">
-              {/* Address */}
-              <div className="flex flex-col items-center text-center group">
-                <div className="w-14 h-14 md:w-24 md:h-24 rounded-full bg-accent mb-3 md:mb-6 flex items-center justify-center shadow-lg group-hover:shadow-xl transition-shadow">
-                  <svg className="w-7 h-7 md:w-12 md:h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
-                    />
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
-                    />
-                  </svg>
-                </div>
-                <h3 className="text-lg md:text-2xl font-bold mb-1 md:mb-3 camp-text-green font-serif">Location</h3>
-                <p className="text-sm md:text-lg text-muted-foreground leading-relaxed">{contact.address}</p>
-              </div>
-
-              {/* Phone */}
-              <div className="flex flex-col items-center text-center group">
-                <div className="w-14 h-14 md:w-24 md:h-24 rounded-full bg-accent mb-3 md:mb-6 flex items-center justify-center shadow-lg group-hover:shadow-xl transition-shadow">
-                  <svg className="w-7 h-7 md:w-12 md:h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
-                    />
-                  </svg>
-                </div>
-                <h3 className="text-lg md:text-2xl font-bold mb-1 md:mb-3 camp-text-green font-serif">Phone</h3>
-                <a
-                  href={`tel:+63${contact.phone.replace(/-/g, "").replace(/^0/, "")}`}
-                  className="text-sm md:text-lg text-muted-foreground hover:text-accent transition-colors font-medium"
-                >
-                  {contact.phone}
-                </a>
-              </div>
-
-              {/* Email */}
-              <div className="flex flex-col items-center text-center group">
-                <div className="w-14 h-14 md:w-24 md:h-24 rounded-full bg-accent mb-3 md:mb-6 flex items-center justify-center shadow-lg group-hover:shadow-xl transition-shadow">
-                  <svg className="w-7 h-7 md:w-12 md:h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M15 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-                    />
-                  </svg>
-                </div>
-                <h3 className="text-lg md:text-2xl font-bold mb-1 md:mb-3 camp-text-green font-serif">Email</h3>
-                <a
-                  href={`mailto:${contact.email}`}
-                  className="text-sm md:text-lg text-muted-foreground hover:text-accent transition-colors font-medium"
-                >
-                  {/* On phones, break before the @ rather than mid-word */}
-                  {contact.email.split("@")[0]}<wbr />@{contact.email.split("@")[1]}
-                </a>
-              </div>
-
-              {/* Facebook */}
-              <div className="flex flex-col items-center text-center group">
-                <div className="w-14 h-14 md:w-24 md:h-24 rounded-full bg-accent mb-3 md:mb-6 flex items-center justify-center shadow-lg group-hover:shadow-xl transition-shadow">
-                  <svg className="w-7 h-7 md:w-12 md:h-12 text-white" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
-                  </svg>
-                </div>
-                <h3 className="text-lg md:text-2xl font-bold mb-1 md:mb-3 camp-text-green font-serif">Follow Us</h3>
-                <a
-                  href={contact.facebookUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-sm md:text-lg text-muted-foreground hover:text-accent transition-colors font-medium"
-                >
-                  {contact.facebook.split("/")[0]}/<wbr />{contact.facebook.split("/").slice(1).join("/")}
-                </a>
+          <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-start">
+            <div>
+              <h2 className="text-3xl md:text-5xl font-bold font-serif text-camp-green leading-tight">Our mission</h2>
+              <p className="mt-4 text-lg md:text-xl leading-relaxed text-muted-foreground">{content.mission.missionStatement}</p>
+              <blockquote className="mt-8 border-l-4 border-camp-orange pl-5">
+                <p className="text-xl md:text-2xl font-serif italic text-camp-green leading-snug">&ldquo;{content.mission.scripture.text}&rdquo;</p>
+                <cite className="mt-2 block not-italic font-semibold text-camp-ink">{content.mission.scripture.reference}</cite>
+              </blockquote>
+              <h3 className="mt-10 text-2xl font-bold font-serif text-camp-ink">{content.vision.statement}</h3>
+              <ul className="mt-5 space-y-5">
+                {content.vision.promises.map((promise, i) => {
+                  const Icon = visionIcons[i]
+                  return (
+                    <li key={promise.title} className="flex gap-4">
+                      <span className="mt-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-camp-green">
+                        <Icon className="h-5 w-5 text-white" aria-hidden />
+                      </span>
+                      <span>
+                        <span className="block text-xl font-bold font-serif text-camp-ink">{promise.title}</span>
+                        <span className="block text-lg leading-relaxed text-muted-foreground">{promise.description}</span>
+                      </span>
+                    </li>
+                  )
+                })}
+              </ul>
+            </div>
+            <div>
+              <h2 className="text-3xl md:text-4xl font-bold font-serif text-camp-green">{content.watch.title}</h2>
+              <p className="mt-3 text-lg text-muted-foreground">{content.watch.intro}</p>
+              <div className="mt-6 space-y-6">
+                <VideoEmbed videoId={content.mission.missionVideo} title="Our mission at Camp Moses" />
+                <VideoEmbed videoId={content.mission.theBeginningVideo} title="The beginning of Camp Moses" />
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Newsletter Signup */}
+      {/* History */}
+      <Timeline />
+
+      {/* Give band */}
+      <section className="relative py-20 md:py-28 text-white">
+        <Image src="/photos/kids-camp-shirts.jpg" alt="" fill sizes="100vw" className="object-cover" />
+        <div className="absolute inset-0 bg-camp-forest/85" />
+        <div className="relative container mx-auto px-4 text-center max-w-3xl">
+          <h2 className="text-3xl md:text-5xl font-bold font-serif leading-tight">{content.donationTeaser.title}</h2>
+          <p className="mt-5 text-lg md:text-xl leading-relaxed text-white/95">{content.donationTeaser.description}</p>
+          <Link href="/donate" className={`${btnPrimary} mt-8`}>
+            {content.donationTeaser.ctaText} <Heart className="h-5 w-5" aria-hidden />
+          </Link>
+        </div>
+      </section>
+
+      {/* Leadership */}
+      <BoardSection />
+
+      {/* Contact */}
+      <section id="contact" className="py-16 md:py-24 bg-white scroll-mt-20">
+        <div className="container mx-auto px-4">
+          <div className="grid lg:grid-cols-2 gap-10 items-center">
+            <div>
+              <SectionHeading title={content.contactSection.title} intro={content.contactSection.description} />
+              <ul className="space-y-6 text-lg">
+                <li className="flex gap-4">
+                  <MapPin className="h-7 w-7 shrink-0 text-camp-green" aria-hidden />
+                  <span>
+                    <span className="block font-semibold text-camp-ink">Where we are</span>
+                    <span className="text-muted-foreground">{contact.address}</span>
+                  </span>
+                </li>
+                <li className="flex gap-4">
+                  <Phone className="h-7 w-7 shrink-0 text-camp-green" aria-hidden />
+                  <span>
+                    <span className="block font-semibold text-camp-ink">Phone (Philippines)</span>
+                    <a href={telHref} className="text-muted-foreground underline underline-offset-4 hover:text-camp-green">{contact.phone}</a>
+                  </span>
+                </li>
+                <li className="flex gap-4">
+                  <Mail className="h-7 w-7 shrink-0 text-camp-green" aria-hidden />
+                  <span>
+                    <span className="block font-semibold text-camp-ink">Email</span>
+                    <a href={`mailto:${contact.email}`} className="text-muted-foreground underline underline-offset-4 hover:text-camp-green [overflow-wrap:anywhere]">{contact.email}</a>
+                  </span>
+                </li>
+                <li className="flex gap-4">
+                  <Facebook className="h-7 w-7 shrink-0 text-camp-green" aria-hidden />
+                  <span>
+                    <span className="block font-semibold text-camp-ink">Facebook</span>
+                    <a href={contact.facebookUrl} target="_blank" rel="noopener noreferrer" className="text-muted-foreground underline underline-offset-4 hover:text-camp-green">
+                      {contact.facebook}
+                    </a>
+                  </span>
+                </li>
+              </ul>
+            </div>
+            <div className="relative aspect-[4/3] rounded-2xl overflow-hidden shadow-md">
+              <Image src="/photos/welcome-candelaria.jpg" alt="The welcome arch on the road into Barangay Candelaria, Tapaz" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Updates sign-up */}
       <NewsletterSection />
     </main>
   )
