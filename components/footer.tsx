@@ -76,7 +76,19 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-white/20 mt-8 pt-8 text-center">
+        <div className="border-t border-white/20 mt-8 pt-8 text-center space-y-2">
+          <p className="text-white/90 text-sm">
+            Camp Moses is a project of{" "}
+            <a
+              href="https://giftcanada.org"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline hover:text-white"
+            >
+              GIFT Canada
+            </a>{" "}
+            (Gateway International Fellowship of Toronto), a registered Canadian charity, no. 867022022 RR 0001.
+          </p>
           <p className="text-white/80 text-sm">© {currentYear} Camp Moses. All rights reserved.</p>
         </div>
       </div>

@@ -144,24 +144,27 @@ export default function HomePage() {
 
           {/* Vision */}
           <div className="max-w-4xl mx-auto mb-20">
-            <div className="text-center mb-16">
+            <div className="text-center mb-8 md:mb-16">
               <h2 className="text-4xl md:text-5xl font-bold mb-6 camp-text-green font-serif">{content.vision.title}</h2>
               <p className="text-lg text-muted-foreground leading-relaxed">{content.vision.statement}</p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-20">
+            {/* Phones: compact rows (icon beside the text). md and up: the three centred columns. */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-8 md:mb-20">
               {content.vision.promises.map((promise, index) => {
                 const IconComponent = visionIcons[index]
                 return (
-                  <Card key={index} className="border-camp-green-old bg-camp-beige hover:shadow-lg transition-shadow">
-                    <CardContent className="p-8 text-center">
-                      <div className="flex justify-center mb-4">
-                        <div className="w-16 h-16 rounded-full bg-accent flex items-center justify-center">
-                          <IconComponent className="w-8 h-8 text-white" />
+                  <Card key={index} className="py-0 md:py-6 border-camp-green-old bg-camp-beige hover:shadow-lg transition-shadow">
+                    <CardContent className="p-5 md:p-8 flex items-start gap-4 text-left md:block md:text-center">
+                      <div className="flex shrink-0 justify-center md:mb-4">
+                        <div className="w-12 h-12 md:w-16 md:h-16 rounded-full bg-accent flex items-center justify-center">
+                          <IconComponent className="w-6 h-6 md:w-8 md:h-8 text-white" />
                         </div>
                       </div>
-                      <h3 className="text-2xl font-bold mb-4 camp-text-green font-serif">{promise.title}</h3>
-                      <p className="text-muted-foreground leading-relaxed">{promise.description}</p>
+                      <div>
+                        <h3 className="text-xl md:text-2xl font-bold mb-1 md:mb-4 camp-text-green font-serif">{promise.title}</h3>
+                        <p className="text-muted-foreground leading-relaxed">{promise.description}</p>
+                      </div>
                     </CardContent>
                   </Card>
                 )
@@ -181,26 +184,26 @@ export default function HomePage() {
 
       <section id="impact" className="py-20 camp-bg-beige">
         <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto text-center mb-16">
+          <div className="max-w-4xl mx-auto text-center mb-10 md:mb-16">
             <h2 className="text-4xl md:text-5xl font-bold mb-6 camp-text-green font-serif">{content.impact.title}</h2>
             <p className="text-lg text-muted-foreground">{content.impact.description}</p>
           </div>
 
-          {/* Impact Stats Grid */}
+          {/* Impact Stats Grid: three across on phones too (smaller), so it doesn't fill a whole screen */}
           <div className="max-w-5xl mx-auto">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="grid grid-cols-3 gap-3 md:gap-8">
               {content.impact.stats.map((stat, index) => {
                 const IconComponent = impactIcons[stat.icon]
                 return (
                   <div key={index} className="flex flex-col items-center text-center">
                     {/* Icon */}
-                    <div className="mb-6 p-4 rounded-full bg-accent">
-                      <IconComponent className="w-12 h-12 text-white" />
+                    <div className="mb-3 md:mb-6 p-3 md:p-4 rounded-full bg-accent">
+                      <IconComponent className="w-7 h-7 md:w-12 md:h-12 text-white" />
                     </div>
                     {/* Stat Number */}
-                    <div className="text-5xl md:text-6xl font-bold text-accent mb-3 font-serif">{stat.number}</div>
+                    <div className="text-3xl md:text-6xl font-bold text-accent mb-1 md:mb-3 font-serif">{stat.number}</div>
                     {/* Stat Text */}
-                    <p className="text-lg font-medium camp-text-green">{stat.text}</p>
+                    <p className="text-sm leading-snug md:text-lg font-medium camp-text-green">{stat.text}</p>
                   </div>
                 )
               })}
@@ -236,9 +239,9 @@ export default function HomePage() {
       <BoardSection />
 
       {/* Contact Section */}
-      <section id="contact" className="py-20 bg-white">
+      <section id="contact" className="py-14 md:py-20 bg-white">
         <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto text-center mb-20">
+          <div className="max-w-4xl mx-auto text-center mb-10 md:mb-20">
             <h2 className="text-5xl md:text-6xl font-bold mb-6 camp-text-green font-serif">
               {content.contactSection.title}
             </h2>
@@ -246,11 +249,11 @@ export default function HomePage() {
           </div>
 
           <div className="max-w-6xl mx-auto">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-8 md:gap-8">
               {/* Address */}
               <div className="flex flex-col items-center text-center group">
-                <div className="w-24 h-24 rounded-full bg-accent mb-6 flex items-center justify-center shadow-lg group-hover:shadow-xl transition-shadow">
-                  <svg className="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div className="w-14 h-14 md:w-24 md:h-24 rounded-full bg-accent mb-3 md:mb-6 flex items-center justify-center shadow-lg group-hover:shadow-xl transition-shadow">
+                  <svg className="w-7 h-7 md:w-12 md:h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path
                       strokeLinecap="round"
                       strokeLinejoin="round"
@@ -265,14 +268,14 @@ export default function HomePage() {
                     />
                   </svg>
                 </div>
-                <h3 className="text-2xl font-bold mb-3 camp-text-green font-serif">Location</h3>
-                <p className="text-lg text-muted-foreground leading-relaxed">{contact.address}</p>
+                <h3 className="text-lg md:text-2xl font-bold mb-1 md:mb-3 camp-text-green font-serif">Location</h3>
+                <p className="text-sm md:text-lg text-muted-foreground leading-relaxed">{contact.address}</p>
               </div>
 
               {/* Phone */}
               <div className="flex flex-col items-center text-center group">
-                <div className="w-24 h-24 rounded-full bg-accent mb-6 flex items-center justify-center shadow-lg group-hover:shadow-xl transition-shadow">
-                  <svg className="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div className="w-14 h-14 md:w-24 md:h-24 rounded-full bg-accent mb-3 md:mb-6 flex items-center justify-center shadow-lg group-hover:shadow-xl transition-shadow">
+                  <svg className="w-7 h-7 md:w-12 md:h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path
                       strokeLinecap="round"
                       strokeLinejoin="round"
@@ -281,10 +284,10 @@ export default function HomePage() {
                     />
                   </svg>
                 </div>
-                <h3 className="text-2xl font-bold mb-3 camp-text-green font-serif">Phone</h3>
+                <h3 className="text-lg md:text-2xl font-bold mb-1 md:mb-3 camp-text-green font-serif">Phone</h3>
                 <a
-                  href={`tel:+63${contact.phone.replace(/-/g, "")}`}
-                  className="text-lg text-muted-foreground hover:text-accent transition-colors font-medium"
+                  href={`tel:+63${contact.phone.replace(/-/g, "").replace(/^0/, "")}`}
+                  className="text-sm md:text-lg text-muted-foreground hover:text-accent transition-colors font-medium"
                 >
                   {contact.phone}
                 </a>
@@ -292,8 +295,8 @@ export default function HomePage() {
 
               {/* Email */}
               <div className="flex flex-col items-center text-center group">
-                <div className="w-24 h-24 rounded-full bg-accent mb-6 flex items-center justify-center shadow-lg group-hover:shadow-xl transition-shadow">
-                  <svg className="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div className="w-14 h-14 md:w-24 md:h-24 rounded-full bg-accent mb-3 md:mb-6 flex items-center justify-center shadow-lg group-hover:shadow-xl transition-shadow">
+                  <svg className="w-7 h-7 md:w-12 md:h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path
                       strokeLinecap="round"
                       strokeLinejoin="round"
@@ -302,30 +305,31 @@ export default function HomePage() {
                     />
                   </svg>
                 </div>
-                <h3 className="text-2xl font-bold mb-3 camp-text-green font-serif">Email</h3>
+                <h3 className="text-lg md:text-2xl font-bold mb-1 md:mb-3 camp-text-green font-serif">Email</h3>
                 <a
                   href={`mailto:${contact.email}`}
-                  className="text-lg text-muted-foreground hover:text-accent transition-colors font-medium"
+                  className="text-sm md:text-lg text-muted-foreground hover:text-accent transition-colors font-medium"
                 >
-                  {contact.email}
+                  {/* On phones, break before the @ rather than mid-word */}
+                  {contact.email.split("@")[0]}<wbr />@{contact.email.split("@")[1]}
                 </a>
               </div>
 
               {/* Facebook */}
               <div className="flex flex-col items-center text-center group">
-                <div className="w-24 h-24 rounded-full bg-accent mb-6 flex items-center justify-center shadow-lg group-hover:shadow-xl transition-shadow">
-                  <svg className="w-12 h-12 text-white" fill="currentColor" viewBox="0 0 24 24">
+                <div className="w-14 h-14 md:w-24 md:h-24 rounded-full bg-accent mb-3 md:mb-6 flex items-center justify-center shadow-lg group-hover:shadow-xl transition-shadow">
+                  <svg className="w-7 h-7 md:w-12 md:h-12 text-white" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
                   </svg>
                 </div>
-                <h3 className="text-2xl font-bold mb-3 camp-text-green font-serif">Follow Us</h3>
+                <h3 className="text-lg md:text-2xl font-bold mb-1 md:mb-3 camp-text-green font-serif">Follow Us</h3>
                 <a
                   href={contact.facebookUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-lg text-muted-foreground hover:text-accent transition-colors font-medium"
+                  className="text-sm md:text-lg text-muted-foreground hover:text-accent transition-colors font-medium"
                 >
-                  {contact.facebook}
+                  {contact.facebook.split("/")[0]}/<wbr />{contact.facebook.split("/").slice(1).join("/")}
                 </a>
               </div>
             </div>

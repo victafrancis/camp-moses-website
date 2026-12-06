@@ -25,22 +25,22 @@ export function KuboGallery() {
     <>
       <section id="kubos" className="py-20 bg-white">
         <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
+          <div className="text-center mb-10 md:mb-16">
             <h2 className="text-4xl md:text-5xl font-bold mb-4 camp-text-green font-serif">
               {content.kubosSection.title}
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">{content.kubosSection.description}</p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-6">
             {kubos.map((kubo) => (
-              <Card key={kubo.id} className="overflow-hidden border-[#8B6F47] hover:shadow-lg transition-shadow">
-                <h3 className="text-xl text-center font-bold mb-2 camp-text-green font-serif">{kubo.name}</h3>
+              <Card key={kubo.id} className="gap-0 py-0 overflow-hidden border-[#8B6F47] hover:shadow-lg transition-shadow">
+                <h3 className="text-base md:text-xl text-center font-bold py-3 md:py-4 camp-text-green font-serif">{kubo.name}</h3>
                 <button
                   onClick={() => handleOpenLightbox(kubo)}
                   className="w-full focus:outline-none"
                 >
-                  <div className="relative h-48 overflow-hidden">
+                  <div className="relative h-28 md:h-48 overflow-hidden">
                     <Image
                       src={kubo.image || "/placeholder.svg"}
                       alt={kubo.name}
@@ -49,10 +49,10 @@ export function KuboGallery() {
                     />
                   </div>
                 </button>
-                <CardContent className="p-6">
+                <CardContent className="p-3 md:p-5">
                   <Button
                     onClick={() => handleOpenLightbox(kubo)}
-                    className="w-full bg-accent hover:bg-accent/90 text-white font-medium py-2 px-4 rounded transition-all flex items-center justify-center gap-2"
+                    className="w-full bg-accent hover:bg-accent/90 text-white text-sm md:text-base font-medium py-2 px-2 md:px-4 rounded transition-all flex items-center justify-center gap-1 md:gap-2"
                   >
                     View Images <ArrowRight className="h-4 w-4" />
                   </Button>
