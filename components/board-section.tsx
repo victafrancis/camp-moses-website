@@ -6,11 +6,11 @@ export function BoardSection() {
   const { title, description, members } = getDirectorsContent()
 
   return (
-    <section id="board" className="py-20 camp-bg-beige">
+    <section id="board" className="py-16 md:py-24 bg-camp-cream scroll-mt-20">
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold mb-4 camp-text-green font-serif">{title}</h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">{description}</p>
+          <h2 className="text-3xl md:text-5xl font-bold mb-4 text-camp-green font-serif">{title}</h2>
+          <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">{description}</p>
         </div>
 
         {/* Wrapping rows, centred, so a last row of two sits in the middle */}
@@ -29,7 +29,7 @@ export function BoardSection() {
                 </Avatar>
                 <h3 className="font-bold text-xl mb-1 camp-text-green font-serif">{member.name}</h3>
                 <p className="text-[#8B6F47] font-semibold mb-3">{member.role}</p>
-                <p className="text-sm text-muted-foreground leading-relaxed">{member.description}</p>
+                <p className="text-base text-muted-foreground leading-relaxed">{member.description}</p>
               </CardContent>
             </Card>
           ))}

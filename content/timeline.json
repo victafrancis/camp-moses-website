@@ -1,18 +1,16 @@
 {
-  "title": "Life At Camp Moses",
-  "description": "Witness the faithfulness of God through the history and impact of Camp Moses",
+  "title": "Our history",
+  "description": "Milestones, camps and retreats since building began in 2018.",
   "events": [
     {
       "year": "2026",
       "title": "Education Scholarship",
-      "description": "Ashley received a Grade 7 scholarship, generously sponsored by friends of GIFT, so she can continue her studies.",
-      "thumbnailImage": "/events/2026/scholarship.jpg"
+      "description": "Ashley received a Grade 7 scholarship, generously sponsored by friends of GIFT, so she can continue her studies."
     },
     {
       "year": "2025",
       "title": "Animals Ready for Adoption",
-      "description": "285 egg-laying ducks, 100 native laying hens and 6 goats for breeding are ready for qualified farmers in Tapaz, Capiz to adopt, so they can start or grow their own livelihood.",
-      "thumbnailImage": "/events/2025/ducks.jpg"
+      "description": "285 egg-laying ducks, 100 native laying hens and 6 goats for breeding are ready for qualified farmers in Tapaz, Capiz to adopt, so they can start or grow their own livelihood."
     },
     {
       "year": "2024",

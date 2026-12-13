@@ -1,18 +1,18 @@
 {
   "hero": {
-    "title": "Discover Nature, Rediscover Your Soul",
-    "subtitle": "A sanctuary in Tapaz, Capiz",
-    "backgroundImage": "/camp-moses-skyline.webp",
+    "title": "Discover nature, rediscover your soul",
+    "subtitle": "Camp Moses is a family camp and retreat centre in the hills of Tapaz, Capiz. Since 2018 it has been built, bamboo by bamboo, by local workers and friends of GIFT Canada.",
+    "backgroundImage": "/kubos/gazebo/Gazebo with water and kubo.jpg",
     "ctaButtons": [
       {
-        "text": "Donate",
+        "text": "Give to Camp Moses",
         "href": "/donate",
         "type": "primary",
         "icon": "heart"
       },
       {
-        "text": "Learn More",
-        "href": "#about",
+        "text": "See what we're building",
+        "href": "#story",
         "type": "secondary",
         "icon": "arrow-right"
       }
@@ -50,8 +50,8 @@
     ]
   },
   "impact": {
-    "title": "Making a Difference",
-    "description": "The transformative power of Camp Moses through measurable community impact",
+    "title": "Making a difference",
+    "description": "A few numbers from our camps and programs so far",
     "stats": [
       {
         "number": "100+",
@@ -71,16 +71,152 @@
     ]
   },
   "donationTeaser": {
-    "title": "Help Us Continue This Mission",
+    "title": "Help us continue this mission",
     "description": "Your support enables these youth camps, retreats, and community projects. Together, we can continue to build God's Kingdom and transform lives through the ministry of Camp Moses.",
-    "ctaText": "Give Today"
+    "ctaText": "Give today"
   },
   "kubosSection": {
-    "title": "Explore the Kubos",
-    "description": "Discover our unique accommodations designed for rest, fellowship, and connection with nature"
+    "title": "Stay at Camp Moses",
+    "description": "Three bamboo kubos and a gazebo over the pond, for rest, fellowship and time in God's creation."
   },
   "contactSection": {
     "title": "Get In Touch",
-    "description": "Have questions or want to book Camp Moses for your next retreat? We'd love to hear from you!"
+    "description": "Questions, or want to book Camp Moses for your next retreat? We'd love to hear from you."
+  },
+  "trust": [
+    {
+      "title": "A registered Canadian charity",
+      "text": "Camp Moses is a project of GIFT Canada, charity no. 867022022 RR 0001."
+    },
+    {
+      "title": "Official tax receipts",
+      "text": "Canadian donors receive an official receipt for every gift."
+    },
+    {
+      "title": "Built with the community",
+      "text": "Local workers, local bamboo and volunteers from Canada and the Philippines."
+    }
+  ],
+  "story": {
+    "title": "How Camp Moses began",
+    "intro": "A hillside of rice fields and banana trees in Barangay Candelaria, Tapaz, has become a place where families, children and churches come to rest and meet God.",
+    "steps": [
+      {
+        "year": "2018",
+        "title": "Building began",
+        "text": "GIFT Canada started clearing the land and building with bamboo cut and woven by local workers: a bridge across the pond, a gazebo and the first kubos (cottages).",
+        "image": "/photos/building-gazebo.jpg",
+        "alt": "Workers building the bamboo gazebo frame above the rice fields"
+      },
+      {
+        "year": "2019",
+        "title": "Our first group",
+        "text": "In early 2019 Camp Moses welcomed its first group. Three kubos and the gazebo are now complete, with more to build.",
+        "image": "/photos/first-group.jpg",
+        "alt": "Children and families gathered beside a kubo at Camp Moses"
+      },
+      {
+        "year": "Today",
+        "title": "Camps, retreats and outreach",
+        "text": "Children's camps, youth retreats and family stays happen here, and the ministry now reaches out to farmers, students and mountain communities nearby.",
+        "image": "/photos/kids-by-kubo.jpg",
+        "alt": "Children lined up in camp shirts beside a kubo"
+      }
+    ]
+  },
+  "projects": {
+    "title": "What your gift supports today",
+    "intro": "Every gift to Camp Moses goes through GIFT Canada to these projects.",
+    "items": [
+      {
+        "title": "Animals for local farmers",
+        "text": "285 egg-laying ducks, 100 native laying hens and 6 goats for breeding are ready for qualified farmers in Tapaz to adopt, so they can start or grow their own livelihood.",
+        "image": "/events/2025/ducks.jpg",
+        "alt": "Ducks in a bamboo pen at Camp Moses"
+      },
+      {
+        "title": "Education scholarship",
+        "text": "Ashley received a Grade 7 scholarship, sponsored by friends of GIFT, so she can continue her studies.",
+        "image": "/events/2026/scholarship.jpg",
+        "alt": "Ashley with her school medals"
+      },
+      {
+        "title": "Children's ministry",
+        "text": "Action songs, games, Bible stories, a shared meal and school supplies for the year. The team also paid a courtesy visit to the mayor's office.",
+        "image": "/photos/kids-gifts.jpg",
+        "alt": "Children holding up their school supplies"
+      },
+      {
+        "title": "A church in the mountains",
+        "text": "In the next stage, Pastor Arnold Payas, who has served in ministry for 15 years, is reaching indigenous communities in the mountains of Tapaz. Gifts help with his support.",
+        "image": "/photos/pastor-arnold.jpg",
+        "alt": "Pastor Arnold Payas"
+      }
+    ]
+  },
+  "life": {
+    "title": "Life at camp",
+    "intro": "A few moments from camps, retreats and visits.",
+    "photos": [
+      {
+        "src": "/photos/kids-camp-shirts.jpg",
+        "alt": "Children in their camp shirts"
+      },
+      {
+        "src": "/kubos/kubo1/kubo1People.jpg",
+        "alt": "Visitors waving from the porch of Kubo 1"
+      },
+      {
+        "src": "/photos/welcome-candelaria.jpg",
+        "alt": "The welcome arch of Barangay Candelaria"
+      },
+      {
+        "src": "/photos/kids-games.jpg",
+        "alt": "Children playing games on the grass"
+      },
+      {
+        "src": "/kubos/kubo1/kubo1Fruits.jpg",
+        "alt": "Fresh coconuts, pineapple and mangoes on the kubo porch"
+      },
+      {
+        "src": "/photos/mayor-visit.jpg",
+        "alt": "The mission team on a courtesy visit"
+      },
+      {
+        "src": "/photos/local-team.jpg",
+        "alt": "Local workers and staff at Camp Moses"
+      },
+      {
+        "src": "/kubos/gazebo/Gazebo with Manang and Stanley.jpg",
+        "alt": "Opening the bridge to the gazebo with a ribbon"
+      }
+    ]
+  },
+  "watch": {
+    "title": "Watch the story",
+    "intro": "Short videos from the camp and its first years."
+  },
+  "help": {
+    "title": "Three ways to help",
+    "items": [
+      {
+        "title": "Give",
+        "text": "One-time or monthly, by PayPal, CanadaHelps, Interac e-Transfer or cheque. Every Canadian gift is receipted.",
+        "cta": "Give now",
+        "href": "/donate"
+      },
+      {
+        "title": "Pray",
+        "text": "Get short updates with news and prayer requests from the camp, a few times a year.",
+        "cta": "Get updates",
+        "href": "#updates"
+      },
+      {
+        "title": "Visit or book a retreat",
+        "text": "Bring your family, youth group or church for a retreat in the kubos.",
+        "cta": "Contact us",
+        "href": "#contact"
+      }
+    ]
   }
 }

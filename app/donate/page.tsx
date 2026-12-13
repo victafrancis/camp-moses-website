@@ -16,13 +16,21 @@ export default function DonatePage() {
   const content = getDonateContent()
 
   return (
-    <main className="py-20">
+    <main className="py-12 md:py-20">
       <div className="container mx-auto px-4">
-        {/* Header */}
-        <div className="text-center mb-16 max-w-3xl mx-auto">
-          <Heart className="w-16 h-16 mx-auto mb-6 text-camp-orange" />
-          <h1 className="text-4xl md:text-6xl font-bold mb-6 camp-text-green font-serif">{content.title}</h1>
-          <p className="text-xl text-muted-foreground leading-relaxed text-pretty">{content.description}</p>
+        {/* Header: who you are giving to, with a real photo from the camp */}
+        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center mb-16 max-w-6xl mx-auto">
+          <div>
+            <h1 className="text-4xl md:text-6xl font-bold mb-6 text-camp-green font-serif leading-tight">{content.title}</h1>
+            <p className="text-xl text-muted-foreground leading-relaxed text-pretty">{content.description}</p>
+            <p className="mt-6 text-lg text-camp-ink leading-relaxed border-l-4 border-camp-orange pl-4">
+              Camp Moses is a project of GIFT Canada (Gateway International Fellowship of Toronto), a registered
+              Canadian charity, no. 867022022 RR 0001. Canadian donors receive an official tax receipt.
+            </p>
+          </div>
+          <div className="relative aspect-[4/3] rounded-2xl overflow-hidden shadow-md">
+            <Image src="/photos/kids-gifts.jpg" alt="Children at Camp Moses holding up their new school supplies" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" priority />
+          </div>
         </div>
 
         {/* How Funds Are Used */}
@@ -134,7 +142,7 @@ export default function DonatePage() {
                         href={method.details.buttonUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center w-full px-6 py-3 bg-camp-orange text-white font-semibold text-lg rounded-md hover:bg-camp-orange-hover transition-colors"
+                        className="inline-flex items-center justify-center w-full px-6 py-3 bg-camp-orange text-camp-ink font-semibold text-lg rounded-full min-h-14 hover:bg-camp-orange-hover transition-colors"
                       >
                         {method.details.buttonText}
                       </a>
