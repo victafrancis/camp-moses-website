@@ -9,6 +9,12 @@
       "image": "/board/jose.jpg"
     },
     {
+      "name": "Mr. Lony Falco",
+      "role": "Vice Chairman",
+      "description": "Graduated Bachelor of Science in Industrial Education, Major in Industrial Arts at Capiz Institute of Technology, Roxas City. Studied also at Camburanan National High School, Camburanan, Tapaz, Capiz.",
+      "image": "/board/lony.png"
+    },
+    {
       "name": "Mrs. Lina Posecion",
       "role": "Treasurer",
       "description": "Graduated Accounting & Finance in University of Iloilo. Studied also at University of San Agustin Presently active licensed real estate agent in New York U.S.A.",
@@ -16,7 +22,7 @@
     },
     {
       "name": "Mrs. Yvonne Encio Bobon-Falco",
-      "role": "",
+      "role": "Secretary",
       "description": "Acting Field Representative. Graduated at Philippine Christian University in Manila Philippines.",
       "image": "/board/yvonne.png"
     }
