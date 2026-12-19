@@ -145,12 +145,6 @@
         "text": "Action songs, games, Bible stories, a shared meal and school supplies for the year. The team also paid a courtesy visit to the mayor's office.",
         "image": "/photos/kids-gifts.jpg",
         "alt": "Children holding up their school supplies"
-      },
-      {
-        "title": "A church in the mountains",
-        "text": "In the next stage, Pastor Arnold Payas, who has served in ministry for 15 years, is reaching indigenous communities in the mountains of Tapaz. Gifts help with his support.",
-        "image": "/photos/pastor-arnold.jpg",
-        "alt": "Pastor Arnold Payas"
       }
     ]
   },
@@ -218,5 +212,112 @@
         "href": "#contact"
       }
     ]
+  },
+  "welcome": {
+    "sign": "Barangay Candelaria · Tapaz, Capiz",
+    "title": "A hillside where families come to rest and meet God",
+    "paragraphs": [
+      "Camp Moses sits among rice fields and banana trees in the hills of Tapaz. Since 2018 it has been built bamboo by bamboo by local workers and friends of GIFT Canada.",
+      "Children come for summer camp, young people for retreats, and families and churches stay in the kubos. From here the ministry also reaches out to farmers, students and mountain communities nearby."
+    ],
+    "photos": [
+      {
+        "src": "/photos/first-group.jpg",
+        "alt": "Children and families gathered beside a kubo",
+        "caption": "Our first group, 2019"
+      },
+      {
+        "src": "/photos/kids-games.jpg",
+        "alt": "Children playing games on the grass",
+        "caption": "Games at kids' camp"
+      },
+      {
+        "src": "/kubos/kubo1/kubo1Fruits.jpg",
+        "alt": "Fresh fruit on the kubo porch",
+        "caption": "Fruit on the porch"
+      }
+    ]
+  },
+  "comingUp": {
+    "sign": "Coming up",
+    "title": "What's happening at camp",
+    "items": [
+      {
+        "when": "Summer 2027",
+        "title": "Kids' summer camp",
+        "text": "Songs, games, Bible stories and a shared meal for the children of Tapaz.",
+        "status": "Dates to be announced"
+      },
+      {
+        "when": "2027",
+        "title": "Youth retreat",
+        "text": "Worship, teaching and time outdoors for teens and young adults.",
+        "status": "Dates to be announced"
+      },
+      {
+        "when": "All year",
+        "title": "Family and church stays",
+        "text": "Bring your family, youth group or church for a few days in the kubos.",
+        "status": "Message us to book"
+      }
+    ],
+    "reviewNote": "real dates for the next kids' camp and youth retreat go here (ask Gerry). One to three items at a time; the fundraiser can sit here too."
+  },
+  "programs": {
+    "sign": "What happens here",
+    "title": "Our programs",
+    "intro": "Four ways Camp Moses serves families, young people and the community of Tapaz.",
+    "items": [
+      {
+        "title": "Kids' summer camp",
+        "who": "Children of Tapaz and nearby barangays",
+        "text": "Action songs, games, Bible stories, a shared meal and school supplies. More than 70 children came in 2022 and more than 80 in 2023.",
+        "image": "/photos/kids-camp-shirts.jpg",
+        "alt": "Children in their camp shirts",
+        "href": "/gallery/kids-summer-camp-2022"
+      },
+      {
+        "title": "Youth retreat",
+        "who": "Teens, young adults and church youth groups",
+        "text": "Worship, Christ-centred teaching and time together in God's creation. Over 60 young people came to the first official retreat in 2023.",
+        "image": "/photos/kids-by-kubo.jpg",
+        "alt": "Young people lined up beside a kubo"
+      },
+      {
+        "title": "Family and church retreats",
+        "who": "Families, churches and ministry teams",
+        "text": "Stay in the bamboo kubos, share meals in the gazebo and walk the rice fields. A quiet place to rest and reconnect.",
+        "image": "/kubos/kubo1/kubo1People.jpg",
+        "alt": "Visitors waving from the porch of Kubo 1",
+        "href": "#stay"
+      },
+      {
+        "title": "Community outreach",
+        "who": "Farmers, students and families of Tapaz",
+        "text": "Ducks, hens and goats for farmers to adopt, school supplies for children and a scholarship so a student can stay in school.",
+        "image": "/photos/mayor-visit.jpg",
+        "alt": "The mission team on a courtesy visit in Tapaz",
+        "href": "#projects"
+      }
+    ]
+  },
+  "voices": {
+    "sign": "In their words",
+    "title": "What camp means to people",
+    "items": [
+      {
+        "who": "A parent",
+        "role": "whose children came to kids' camp"
+      },
+      {
+        "who": "A young person",
+        "role": "from the youth retreat"
+      },
+      {
+        "who": "A farmer",
+        "role": "who adopted ducks or hens"
+      }
+    ],
+    "reviewNote": "two or three real quotes (with first names and permission) replace these. Facebook comments or a quick message to past campers would do. Never made up."
   }
 }

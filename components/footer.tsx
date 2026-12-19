@@ -23,13 +23,13 @@ export function Footer() {
               <Link href="/" className="text-white/90 hover:text-white text-base transition-colors">
                 Home
               </Link>
-              <Link href="/#mission" className="text-white/90 hover:text-white text-base transition-colors">
-                Mission
+              <Link href="/our-story" className="text-white/90 hover:text-white text-base transition-colors">
+                Our story
               </Link>
-              <Link href="/#timeline" className="text-white/90 hover:text-white text-base transition-colors">
-                Timeline
+              <Link href="/#programs" className="text-white/90 hover:text-white text-base transition-colors">
+                Programs
               </Link>
-              <Link href="/#board" className="text-white/90 hover:text-white text-base transition-colors">
+              <Link href="/our-story#board" className="text-white/90 hover:text-white text-base transition-colors">
                 Board
               </Link>
               <Link href="/donate" className="text-white/90 hover:text-white text-base transition-colors">

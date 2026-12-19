@@ -1,6 +1,6 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { Inter, Merriweather } from "next/font/google"
+import { Inter, Merriweather, Caveat } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import Script from "next/script"
 import "./globals.css"
@@ -11,6 +11,7 @@ import { Toaster } from "@/components/ui/toaster"
 import { getContactContent } from "@/lib/content"
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" })
+const caveat = Caveat({ subsets: ["latin"], weight: ["500", "700"], variable: "--font-caveat" })
 const merriweather = Merriweather({
   subsets: ["latin"],
   weight: ["300", "400", "700", "900"],
@@ -122,7 +123,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body suppressHydrationWarning className={`${inter.className} ${merriweather.variable} font-sans antialiased`}>
+      <body suppressHydrationWarning className={`${inter.className} ${merriweather.variable} ${caveat.variable} font-sans antialiased`}>
         <ScrollToTopProvider>
           <Navbar />
           {children}

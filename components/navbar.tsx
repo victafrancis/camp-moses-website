@@ -35,7 +35,7 @@ export function Navbar() {
 
           <Button
             asChild
-            className="ml-4 h-12 px-7 rounded-full text-base font-semibold bg-camp-orange hover:bg-camp-orange-hover text-camp-ink transition-all hover:shadow-lg"
+            className="ml-4 h-12 px-6 rounded-md text-base font-bold bg-camp-orange hover:bg-camp-orange text-camp-ink shadow-[0_4px_0_#b5650f] hover:translate-y-[2px] hover:shadow-[0_2px_0_#b5650f] transition-all"
           >
             <Link href={navContent.donateButton.href}>{navContent.donateButton.text}</Link>
           </Button>
@@ -71,7 +71,7 @@ export function Navbar() {
               <div className="border-t border-gray-200 p-4">
                 <Button
                   asChild
-                  className="w-full rounded-full font-semibold bg-camp-orange hover:bg-camp-orange-hover text-camp-ink text-lg h-14 transition-all hover:shadow-lg"
+                  className="w-full rounded-md font-bold bg-camp-orange hover:bg-camp-orange-hover text-camp-ink text-lg h-14 transition-all hover:shadow-lg"
                 >
                   <Link href={navContent.donateButton.href} onClick={() => setIsOpen(false)}>
                     {navContent.donateButton.mobileText}

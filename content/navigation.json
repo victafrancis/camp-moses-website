@@ -2,24 +2,20 @@
   "logo": "Camp Moses",
   "navLinks": [
     {
-      "href": "/#story",
+      "href": "/our-story",
       "label": "Our story"
     },
     {
-      "href": "/#projects",
-      "label": "Projects"
+      "href": "/#programs",
+      "label": "Programs"
     },
     {
-      "href": "/#kubos",
+      "href": "/#stay",
       "label": "Stay"
     },
     {
-      "href": "/#timeline",
-      "label": "History"
-    },
-    {
-      "href": "/#board",
-      "label": "Leadership"
+      "href": "/#help",
+      "label": "Get involved"
     },
     {
       "href": "/#contact",

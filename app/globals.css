@@ -183,4 +183,29 @@
   .camp-border-brown {
     border-color: #8b6f47;
   }
+
+  /* 2026-12 "new feel": a field journal from a place built by hand.
+     Same colours as before, used differently: paper, bamboo, trail signs. */
+  .paper {
+    background-color: var(--camp-cream);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .bamboo {
+    background-color: var(--camp-forest);
+    background-image: repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 2px, transparent 2px 46px, rgba(0,0,0,.07) 46px 48px, transparent 48px 92px);
+  }
+  .font-hand {
+    font-family: var(--font-caveat), "Caveat", cursive;
+  }
+  .sign-label {
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+  }
+  .polaroid {
+    background: #fff;
+    padding: .6rem .6rem 0;
+    box-shadow: 0 1px 2px rgba(31,36,20,.12), 0 10px 24px rgba(31,36,20,.14);
+  }
 }
