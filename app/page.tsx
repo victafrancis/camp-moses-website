@@ -6,6 +6,7 @@ import { Timeline } from "@/components/timeline"
 import { BoardSection } from "@/components/board-section"
 import { NewsletterSection } from "@/components/newsletter-section"
 import { KuboGallery } from "@/components/kubo-gallery"
+import { LifeGallery } from "@/components/life-gallery"
 import {
   ArrowRight,
   Heart,
@@ -135,24 +136,24 @@ export default function HomePage() {
               alt="Camp Moses logo"
               width={260}
               height={200}
-              className="w-44 md:w-64 h-auto mx-auto md:mx-0"
+              className="w-32 md:w-44 h-auto mx-auto md:mx-0"
             />
           </div>
 
-          <div className="space-y-14 md:space-y-20">
-            {content.story.steps.map((step, i) => (
-              <div key={step.title} className="grid md:grid-cols-2 gap-6 md:gap-12 items-center">
-                <div className={`relative aspect-[16/10] rounded-2xl overflow-hidden shadow-md ${i % 2 ? "md:order-2" : ""}`}>
-                  <Image src={step.image} alt={step.alt} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
+          <ol className="grid md:grid-cols-3 gap-6 md:gap-8">
+            {content.story.steps.map((step) => (
+              <li key={step.title} className="flex flex-col rounded-2xl overflow-hidden bg-white shadow-sm border border-[#e4dccb]">
+                <div className="relative aspect-[16/10]">
+                  <Image src={step.image} alt={step.alt} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" />
+                  <span className="absolute left-4 top-4 rounded-full bg-camp-forest px-4 py-1 text-base font-bold text-white">{step.year}</span>
                 </div>
-                <div>
-                  <p className="text-xl font-bold text-camp-green">{step.year}</p>
-                  <h3 className="mt-1 text-2xl md:text-4xl font-bold font-serif text-camp-ink">{step.title}</h3>
-                  <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{step.text}</p>
+                <div className="p-6">
+                  <h3 className="text-2xl font-bold font-serif text-camp-ink">{step.title}</h3>
+                  <p className="mt-3 text-lg leading-relaxed text-muted-foreground">{step.text}</p>
                 </div>
-              </div>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
@@ -160,15 +161,15 @@ export default function HomePage() {
       <section id="projects" className="py-16 md:py-24 bg-white scroll-mt-20">
         <div className="container mx-auto px-4">
           <SectionHeading title={content.projects.title} intro={content.projects.intro} />
-          <div className="grid sm:grid-cols-2 gap-6 md:gap-8">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {content.projects.items.map((item) => (
               <article key={item.title} className="rounded-2xl overflow-hidden border border-[#e4dccb] bg-white shadow-sm flex flex-col">
-                <div className="relative aspect-[16/10] bg-camp-cream">
-                  <Image src={item.image} alt={item.alt} fill sizes="(max-width: 640px) 100vw, 50vw" className="object-cover" />
+                <div className="relative aspect-[4/3] bg-camp-cream">
+                  <Image src={item.image} alt={item.alt} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw" className="object-cover" />
                 </div>
-                <div className="p-6 md:p-8">
-                  <h3 className="text-2xl font-bold font-serif text-camp-ink">{item.title}</h3>
-                  <p className="mt-3 text-lg leading-relaxed text-muted-foreground">{item.text}</p>
+                <div className="p-5 md:p-6">
+                  <h3 className="text-xl md:text-2xl font-bold font-serif text-camp-ink">{item.title}</h3>
+                  <p className="mt-3 text-base md:text-lg leading-relaxed text-muted-foreground">{item.text}</p>
                 </div>
               </article>
             ))}
@@ -205,16 +206,7 @@ export default function HomePage() {
       <section id="life" className="py-16 md:py-24 bg-white scroll-mt-20">
         <div className="container mx-auto px-4">
           <SectionHeading title={content.life.title} intro={content.life.intro} />
-          <div className="grid grid-cols-2 md:grid-cols-4 auto-rows-[9rem] md:auto-rows-[13rem] gap-3 md:gap-4">
-            {content.life.photos.map((p, i) => (
-              <div
-                key={p.src}
-                className={`relative rounded-xl overflow-hidden bg-camp-cream ${i === 0 ? "col-span-2 row-span-2" : ""} ${i === 5 ? "md:col-span-2" : ""}`}
-              >
-                <Image src={p.src} alt={p.alt} fill sizes="(max-width: 768px) 50vw, 25vw" className="object-cover" />
-              </div>
-            ))}
-          </div>
+          <LifeGallery photos={content.life.photos} />
         </div>
       </section>
 
