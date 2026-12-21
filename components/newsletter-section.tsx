@@ -2,7 +2,7 @@
 
 import type React from "react"
 
-import { useState } from "react"
+import { useRef, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Mail } from "lucide-react"
@@ -12,6 +12,9 @@ export function NewsletterSection() {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [statusMessage, setStatusMessage] = useState<string | null>(null)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
+  // Bot guard: real people take a few seconds and never fill the hidden "website" field.
+  const shownAt = useRef(Date.now())
+  const [website, setWebsite] = useState("")
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -23,7 +26,7 @@ export function NewsletterSection() {
       const response = await fetch("/api/subscribe", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify({ email, website, t: Date.now() - shownAt.current }),
       })
 
       const data = await response.json().catch(() => ({}))
@@ -63,6 +66,19 @@ export function NewsletterSection() {
               required
               className="h-14 text-lg md:text-lg bg-white px-4 sm:flex-1"
             />
+            <div aria-hidden="true" className="absolute -left-[10000px] h-px w-px overflow-hidden">
+              <label>
+                Leave this empty
+                <input
+                  type="text"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={website}
+                  onChange={(e) => setWebsite(e.target.value)}
+                />
+              </label>
+            </div>
             <Button
               type="submit"
               className="h-14 px-8 rounded-full bg-camp-orange hover:bg-camp-orange-hover text-camp-ink text-lg font-semibold whitespace-nowrap"

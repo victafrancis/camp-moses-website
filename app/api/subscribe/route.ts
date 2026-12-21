@@ -26,6 +26,24 @@ function corsHeaders(origin: string | null): Record<string, string> {
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
+// Bot guard. Both sign-up forms (campmoses.org and giftcanada.org) send a hidden "website" field that people never
+// see, and "t", the milliseconds between the form appearing and being sent. Bots fill every field, post straight to
+// this address without "t", or send in under a second. Since 2026-12 bots also signed up random Gmail addresses
+// stuffed with dots (Gmail ignores dots), so those are dropped too. A blocked sign-up gets the normal "success"
+// answer, so the bot learns nothing, and nothing is sent to Sender.
+const MIN_FILL_MS = 2500
+
+function botReason(email: string, website: unknown, t: unknown): string | null {
+  if (typeof website === "string" && website.trim() !== "") return "hidden field filled"
+  if (typeof t !== "number" || !Number.isFinite(t)) return "no timing"
+  if (t < MIN_FILL_MS) return "too fast"
+  const [local, domain] = email.split("@")
+  if ((domain === "gmail.com" || domain === "googlemail.com") && (local.match(/\./g) || []).length >= 4) {
+    return "dotted gmail"
+  }
+  return null
+}
+
 export async function OPTIONS(request: Request) {
   return new NextResponse(null, { status: 204, headers: corsHeaders(request.headers.get("origin")) })
 }
@@ -33,11 +51,17 @@ export async function OPTIONS(request: Request) {
 export async function POST(request: Request) {
   const headers = corsHeaders(request.headers.get("origin"))
   try {
-    const { email } = (await request.json()) as { email?: string }
+    const { email, website, t } = (await request.json()) as { email?: string; website?: unknown; t?: unknown }
     const cleanEmail = (email || "").trim().toLowerCase()
 
     if (!cleanEmail || !EMAIL_RE.test(cleanEmail) || cleanEmail.length > 254) {
       return NextResponse.json({ error: "Please enter a valid email address." }, { status: 400, headers })
+    }
+
+    const blocked = botReason(cleanEmail, website, t)
+    if (blocked) {
+      console.warn("Subscribe: blocked a likely bot sign-up:", blocked)
+      return NextResponse.json({ success: true }, { headers })
     }
 
     const token = process.env.SENDER_API_TOKEN
