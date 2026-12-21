@@ -145,7 +145,7 @@ export default function HomePage() {
               <li key={step.title} className="flex flex-col rounded-2xl overflow-hidden bg-white shadow-sm border border-[#e4dccb]">
                 <div className="relative aspect-[16/10]">
                   <Image src={step.image} alt={step.alt} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" />
-                  <span className="absolute left-4 top-4 rounded-full bg-camp-forest px-4 py-1 text-base font-bold text-white">{step.year}</span>
+                  <span className="absolute left-4 top-4 rounded-full bg-camp-orange px-4 py-1.5 text-lg font-extrabold text-camp-ink shadow-lg ring-2 ring-white">{step.year}</span>
                 </div>
                 <div className="p-6">
                   <h3 className="text-2xl font-bold font-serif text-camp-ink">{step.title}</h3>
