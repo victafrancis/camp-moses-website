@@ -28,7 +28,7 @@ export function ImageLightbox({ images, open, onOpenChange, initialIndex }: Imag
     } else {
       setCurrentIndex(0)
     }
-  }, [initialIndex, images])
+  }, [initialIndex, images, open])
 
   const handleTouchStart = (e: React.TouchEvent) => {
     setTouchStart(e.targetTouches[0].clientX)
@@ -81,7 +81,7 @@ export function ImageLightbox({ images, open, onOpenChange, initialIndex }: Imag
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-5xl h-[90vh] p-0 bg-black/95">
+      <DialogContent showCloseButton={false} className="w-[95vw] max-w-none sm:max-w-6xl h-[90vh] p-0 bg-black/95 border-0">
         <DialogHeader className="sr-only">
           <DialogTitle>Image Lightbox</DialogTitle>
           <DialogDescription>
@@ -98,8 +98,9 @@ export function ImageLightbox({ images, open, onOpenChange, initialIndex }: Imag
           <Button
             variant="ghost"
             size="icon"
-            className="absolute top-4 right-4 z-50 text-white hover:bg-white/20"
+            className="absolute top-4 right-4 z-50 h-12 w-12 rounded-full bg-black/60 text-white ring-1 ring-white/40 hover:bg-black/80 hover:text-white"
             onClick={() => onOpenChange(false)}
+            aria-label="Close"
           >
             <X className="h-6 w-6" />
           </Button>
@@ -108,7 +109,7 @@ export function ImageLightbox({ images, open, onOpenChange, initialIndex }: Imag
           <Button
             variant="ghost"
             size="icon"
-            className="absolute left-4 z-50 text-white hover:bg-white/20"
+            className="absolute left-3 md:left-4 z-50 h-12 w-12 rounded-full bg-black/60 text-white ring-1 ring-white/40 hover:bg-black/80 hover:text-white"
             onClick={goToPrevious}
             aria-label="Previous image"
           >
@@ -130,7 +131,7 @@ export function ImageLightbox({ images, open, onOpenChange, initialIndex }: Imag
           <Button
             variant="ghost"
             size="icon"
-            className="absolute right-4 z-50 text-white hover:bg-white/20"
+            className="absolute right-3 md:right-4 z-50 h-12 w-12 rounded-full bg-black/60 text-white ring-1 ring-white/40 hover:bg-black/80 hover:text-white"
             onClick={goToNext}
             aria-label="Next image"
           >
